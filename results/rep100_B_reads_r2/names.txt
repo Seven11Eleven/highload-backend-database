@@ -1,1 +1,0 @@
-card@600 list_new_first@100 list_new_next@50 list_price_first@60 list_price_next@40 filter_first@100 filter_next
