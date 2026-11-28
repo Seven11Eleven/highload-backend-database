@@ -1,0 +1,115 @@
+##### Q1 card by PK
+                                      QUERY PLAN                                      
+--------------------------------------------------------------------------------------
+ Index Scan using products_pkey on products (actual time=0.080..0.081 rows=1 loops=1)
+   Index Cond: (id = 424242)
+   Filter: (status = 'ACTIVE'::text)
+   Buffers: shared hit=6 read=1
+   I/O Timings: shared read=0.006
+ Planning:
+   Buffers: shared hit=146 read=14
+   I/O Timings: shared read=0.083
+ Planning Time: 0.689 ms
+ Execution Time: 0.138 ms
+(10 rows)
+
+##### Q2 list category, sort new, first page (category 3)
+                                              QUERY PLAN                                              
+------------------------------------------------------------------------------------------------------
+ Limit (actual time=0.022..0.363 rows=20 loops=1)
+   Buffers: shared hit=102
+   ->  Index Scan Backward using products_pkey on products (actual time=0.021..0.358 rows=20 loops=1)
+         Filter: ((status = 'ACTIVE'::text) AND (category_id = 3))
+         Rows Removed by Filter: 804
+         Buffers: shared hit=102
+ Planning:
+   Buffers: shared hit=13
+ Planning Time: 0.088 ms
+ Execution Time: 0.377 ms
+(10 rows)
+
+##### Q3 list category, sort price, keyset next page
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=451.740..456.521 rows=20 loops=1)
+   Buffers: shared hit=97965 read=13163 written=65
+   I/O Timings: shared read=70.583 write=0.223
+   ->  Gather Merge (actual time=451.739..456.515 rows=20 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=97965 read=13163 written=65
+         I/O Timings: shared read=70.583 write=0.223
+         ->  Sort (actual time=438.464..438.468 rows=17 loops=3)
+               Sort Key: price_amount, id
+               Sort Method: top-N heapsort  Memory: 34kB
+               Buffers: shared hit=97965 read=13163 written=65
+               I/O Timings: shared read=70.583 write=0.223
+               Worker 0:  Sort Method: top-N heapsort  Memory: 34kB
+               Worker 1:  Sort Method: top-N heapsort  Memory: 33kB
+               ->  Parallel Seq Scan on products (actual time=0.038..436.953 rows=3391 loops=3)
+                     Filter: ((status = 'ACTIVE'::text) AND (category_id = 3) AND (ROW(price_amount, id) > ROW(30000, 500000)))
+                     Rows Removed by Filter: 329942
+                     Buffers: shared hit=97949 read=13163 written=65
+                     I/O Timings: shared read=70.583 write=0.223
+ Planning:
+   Buffers: shared hit=5
+ Planning Time: 0.079 ms
+ Execution Time: 456.576 ms
+(24 rows)
+
+##### Q4 filter brand + price range, keyset next page
+                                                                                                QUERY PLAN                                                                                                 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=442.544..453.818 rows=17 loops=1)
+   Buffers: shared hit=98013 read=13115 written=46
+   I/O Timings: shared read=56.833 write=0.157
+   ->  Gather Merge (actual time=442.542..453.812 rows=17 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=98013 read=13115 written=46
+         I/O Timings: shared read=56.833 write=0.157
+         ->  Sort (actual time=434.351..434.354 rows=6 loops=3)
+               Sort Key: price_amount, id
+               Sort Method: quicksort  Memory: 26kB
+               Buffers: shared hit=98013 read=13115 written=46
+               I/O Timings: shared read=56.833 write=0.157
+               Worker 0:  Sort Method: quicksort  Memory: 25kB
+               Worker 1:  Sort Method: quicksort  Memory: 27kB
+               ->  Parallel Seq Scan on products (actual time=10.519..434.302 rows=6 loops=3)
+                     Filter: ((price_amount >= 1000) AND (price_amount <= 80000) AND (status = 'ACTIVE'::text) AND (category_id = 3) AND (brand_id = 20) AND (ROW(price_amount, id) > ROW(20000, 500000)))
+                     Rows Removed by Filter: 333328
+                     Buffers: shared hit=97997 read=13115 written=46
+                     I/O Timings: shared read=56.833 write=0.157
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.166 ms
+ Execution Time: 453.847 ms
+(24 rows)
+
+##### Q5 deep page with OFFSET 400 (what cursor replaces)
+                                           QUERY PLAN                                           
+------------------------------------------------------------------------------------------------
+ Limit (actual time=428.198..433.547 rows=20 loops=1)
+   Buffers: shared hit=98167 read=13019
+   I/O Timings: shared read=64.746
+   ->  Gather Merge (actual time=428.066..433.519 rows=420 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=98167 read=13019
+         I/O Timings: shared read=64.746
+         ->  Sort (actual time=419.112..419.131 rows=325 loops=3)
+               Sort Key: price_amount, id
+               Sort Method: top-N heapsort  Memory: 210kB
+               Buffers: shared hit=98167 read=13019
+               I/O Timings: shared read=64.746
+               Worker 0:  Sort Method: top-N heapsort  Memory: 209kB
+               Worker 1:  Sort Method: top-N heapsort  Memory: 207kB
+               ->  Parallel Seq Scan on products (actual time=0.042..413.568 rows=7180 loops=3)
+                     Filter: ((status = 'ACTIVE'::text) AND (category_id = 3))
+                     Rows Removed by Filter: 326153
+                     Buffers: shared hit=98093 read=13019
+                     I/O Timings: shared read=64.746
+ Planning Time: 0.153 ms
+ Execution Time: 433.594 ms
+(22 rows)
+

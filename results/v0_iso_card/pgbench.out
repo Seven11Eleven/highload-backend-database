@@ -1,0 +1,13 @@
+pgbench (16.11)
+transaction type: /home/seveneleven/dev/highloadkbtu/sis3/sis3_dbTuning/bench/scripts/card.sql
+scaling factor: 1
+query mode: prepared
+number of clients: 1
+number of threads: 1
+maximum number of tries: 1
+duration: 15 s
+number of transactions actually processed: 317319
+number of failed transactions: 0 (0.000%)
+latency average = 0.047 ms
+initial connection time = 1.485 ms
+tps = 21156.631037 (without initial connection time)

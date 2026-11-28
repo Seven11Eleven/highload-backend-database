@@ -1,0 +1,12 @@
+{
+ "mode": "open",
+ "rate": "2400",
+ "tps": null,
+ "all": {
+  "n": 0,
+  "p50": null,
+  "p95": null,
+  "p99": null
+ },
+ "per_script": {}
+}

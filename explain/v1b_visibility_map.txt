@@ -1,0 +1,14 @@
+### after VACUUM (visibility map clean)
+  ->  Index Only Scan using idx_cat_price on products (actual time=0.038..0.473 rows=2000 loops=1)
+        Heap Fetches: 0
+Execution Time: 0.612 ms
+
+### after updates, before VACUUM
+  ->  Index Only Scan using idx_cat_price on products (actual time=0.039..1.826 rows=2000 loops=1)
+        Heap Fetches: 259
+Execution Time: 1.970 ms
+
+### after VACUUM
+  ->  Index Only Scan using idx_cat_price on products (actual time=0.027..0.400 rows=2000 loops=1)
+        Heap Fetches: 0
+Execution Time: 0.536 ms

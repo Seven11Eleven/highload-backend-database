@@ -1,0 +1,11 @@
+# Test machine
+
+CPU(s):                                  12
+Model name:                              11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz
+CPU(s) scaling MHz:                      58%
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       8,1Gi       4,5Gi       1,4Gi       3,8Gi       7,3Gi
+postgres (PostgreSQL) 16.11
+pgbench (PostgreSQL) 16.11
+PgBouncer 1.25.0
+ROWS=1000000 JOBS=1

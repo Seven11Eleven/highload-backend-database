@@ -1,0 +1,61 @@
+pgbench (16.11)
+transaction type: multiple scripts
+scaling factor: 1
+query mode: prepared
+number of clients: 300
+number of threads: 1
+maximum number of tries: 1
+duration: 20 s
+number of transactions actually processed: 802714
+number of failed transactions: 0 (0.000%)
+latency average = 7.462 ms
+initial connection time = 41.611 ms
+tps = 40203.807260 (without initial connection time)
+SQL script 1: /home/seveneleven/dev/highloadkbtu/sis3/sis3_dbTuning/bench/scripts/card.sql
+ - weight: 600 (targets 59.9% of total)
+ - 481049 transactions (59.9% of total, tps = 24093.265196)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 7.020 ms
+ - latency stddev = 48.305 ms
+SQL script 2: /home/seveneleven/dev/highloadkbtu/sis3/sis3_dbTuning/bench/scripts/list_new_first.sql
+ - weight: 100 (targets 10.0% of total)
+ - 79837 transactions (9.9% of total, tps = 3998.623869)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 7.164 ms
+ - latency stddev = 50.122 ms
+SQL script 3: /home/seveneleven/dev/highloadkbtu/sis3/sis3_dbTuning/bench/scripts/list_new_next.sql
+ - weight: 50 (targets 5.0% of total)
+ - 39970 transactions (5.0% of total, tps = 2001.891304)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 7.236 ms
+ - latency stddev = 52.187 ms
+SQL script 4: /home/seveneleven/dev/highloadkbtu/sis3/sis3_dbTuning/bench/scripts/list_price_first.sql
+ - weight: 60 (targets 6.0% of total)
+ - 48198 transactions (6.0% of total, tps = 2413.989419)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 7.227 ms
+ - latency stddev = 49.028 ms
+SQL script 5: /home/seveneleven/dev/highloadkbtu/sis3/sis3_dbTuning/bench/scripts/list_price_next.sql
+ - weight: 40 (targets 4.0% of total)
+ - 31660 transactions (3.9% of total, tps = 1585.686232)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 7.010 ms
+ - latency stddev = 49.488 ms
+SQL script 6: /home/seveneleven/dev/highloadkbtu/sis3/sis3_dbTuning/bench/scripts/filter_first.sql
+ - weight: 100 (targets 10.0% of total)
+ - 80567 transactions (10.0% of total, tps = 4035.185807)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 7.022 ms
+ - latency stddev = 47.554 ms
+SQL script 7: /home/seveneleven/dev/highloadkbtu/sis3/sis3_dbTuning/bench/scripts/filter_next.sql
+ - weight: 50 (targets 5.0% of total)
+ - 39939 transactions (5.0% of total, tps = 2000.338674)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 6.925 ms
+ - latency stddev = 48.674 ms
+SQL script 8: /home/seveneleven/dev/highloadkbtu/sis3/sis3_dbTuning/bench/scripts/update_price.sql
+ - weight: 2 (targets 0.2% of total)
+ - 1494 transactions (0.2% of total, tps = 74.826760)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 97.517 ms
+ - latency stddev = 330.309 ms

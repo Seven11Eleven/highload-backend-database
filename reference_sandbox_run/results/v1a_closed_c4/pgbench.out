@@ -1,0 +1,61 @@
+pgbench (16.15 (Ubuntu 16.15-0ubuntu0.24.04.1))
+transaction type: multiple scripts
+scaling factor: 1
+query mode: prepared
+number of clients: 4
+number of threads: 1
+maximum number of tries: 1
+duration: 25 s
+number of transactions actually processed: 2331
+number of failed transactions: 0 (0.000%)
+latency average = 42.964 ms
+initial connection time = 8.726 ms
+tps = 93.102108 (without initial connection time)
+SQL script 1: /home/claude/sis3/bench/scripts/card.sql
+ - weight: 600 (targets 59.9% of total)
+ - 1407 transactions (60.4% of total, tps = 56.196768)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 1.900 ms
+ - latency stddev = 3.557 ms
+SQL script 2: /home/claude/sis3/bench/scripts/list_new_first.sql
+ - weight: 100 (targets 10.0% of total)
+ - 243 transactions (10.4% of total, tps = 9.705625)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 3.893 ms
+ - latency stddev = 6.076 ms
+SQL script 3: /home/claude/sis3/bench/scripts/list_new_next.sql
+ - weight: 50 (targets 5.0% of total)
+ - 126 transactions (5.4% of total, tps = 5.032546)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 5.218 ms
+ - latency stddev = 8.044 ms
+SQL script 4: /home/claude/sis3/bench/scripts/list_price_first.sql
+ - weight: 60 (targets 6.0% of total)
+ - 147 transactions (6.3% of total, tps = 5.871304)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 197.916 ms
+ - latency stddev = 147.920 ms
+SQL script 5: /home/claude/sis3/bench/scripts/list_price_next.sql
+ - weight: 40 (targets 4.0% of total)
+ - 90 transactions (3.9% of total, tps = 3.594676)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 178.079 ms
+ - latency stddev = 141.974 ms
+SQL script 6: /home/claude/sis3/bench/scripts/filter_first.sql
+ - weight: 100 (targets 10.0% of total)
+ - 216 transactions (9.3% of total, tps = 8.627222)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 164.206 ms
+ - latency stddev = 141.969 ms
+SQL script 7: /home/claude/sis3/bench/scripts/filter_next.sql
+ - weight: 50 (targets 5.0% of total)
+ - 96 transactions (4.1% of total, tps = 3.834321)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 156.594 ms
+ - latency stddev = 121.345 ms
+SQL script 8: /home/claude/sis3/bench/scripts/update_price.sql
+ - weight: 2 (targets 0.2% of total)
+ - 6 transactions (0.3% of total, tps = 0.239645)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 20.995 ms
+ - latency stddev = 18.491 ms

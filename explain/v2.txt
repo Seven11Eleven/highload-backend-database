@@ -1,0 +1,133 @@
+##### Q1 card by PK
+                                                  QUERY PLAN                                                  
+--------------------------------------------------------------------------------------------------------------
+ Append (actual time=0.080..0.118 rows=1 loops=1)
+   Buffers: shared hit=40
+   ->  Index Scan using products_0_pkey on products_0 products_1 (actual time=0.014..0.014 rows=0 loops=1)
+         Index Cond: (id = 424242)
+         Filter: (status = 'ACTIVE'::text)
+         Buffers: shared hit=5
+   ->  Index Scan using products_1_pkey on products_1 products_2 (actual time=0.006..0.006 rows=0 loops=1)
+         Index Cond: (id = 424242)
+         Filter: (status = 'ACTIVE'::text)
+         Buffers: shared hit=2
+   ->  Index Scan using products_2_pkey on products_2 products_3 (actual time=0.007..0.007 rows=0 loops=1)
+         Index Cond: (id = 424242)
+         Filter: (status = 'ACTIVE'::text)
+         Buffers: shared hit=2
+   ->  Index Scan using products_3_pkey on products_3 products_4 (actual time=0.007..0.007 rows=0 loops=1)
+         Index Cond: (id = 424242)
+         Filter: (status = 'ACTIVE'::text)
+         Buffers: shared hit=3
+   ->  Index Scan using products_4_pkey on products_4 products_5 (actual time=0.007..0.007 rows=0 loops=1)
+         Index Cond: (id = 424242)
+         Filter: (status = 'ACTIVE'::text)
+         Buffers: shared hit=2
+   ->  Index Scan using products_5_pkey on products_5 products_6 (actual time=0.007..0.007 rows=0 loops=1)
+         Index Cond: (id = 424242)
+         Filter: (status = 'ACTIVE'::text)
+         Buffers: shared hit=2
+   ->  Index Scan using products_6_pkey on products_6 products_7 (actual time=0.007..0.007 rows=0 loops=1)
+         Index Cond: (id = 424242)
+         Filter: (status = 'ACTIVE'::text)
+         Buffers: shared hit=2
+   ->  Index Scan using products_7_pkey on products_7 products_8 (actual time=0.005..0.005 rows=0 loops=1)
+         Index Cond: (id = 424242)
+         Filter: (status = 'ACTIVE'::text)
+         Buffers: shared hit=2
+   ->  Index Scan using products_8_pkey on products_8 products_9 (actual time=0.007..0.007 rows=0 loops=1)
+         Index Cond: (id = 424242)
+         Filter: (status = 'ACTIVE'::text)
+         Buffers: shared hit=3
+   ->  Index Scan using products_9_pkey on products_9 products_10 (actual time=0.013..0.013 rows=1 loops=1)
+         Index Cond: (id = 424242)
+         Filter: (status = 'ACTIVE'::text)
+         Buffers: shared hit=4
+   ->  Index Scan using products_10_pkey on products_10 products_11 (actual time=0.006..0.006 rows=0 loops=1)
+         Index Cond: (id = 424242)
+         Filter: (status = 'ACTIVE'::text)
+         Buffers: shared hit=2
+   ->  Index Scan using products_11_pkey on products_11 products_12 (actual time=0.006..0.006 rows=0 loops=1)
+         Index Cond: (id = 424242)
+         Filter: (status = 'ACTIVE'::text)
+         Buffers: shared hit=2
+   ->  Index Scan using products_12_pkey on products_12 products_13 (actual time=0.004..0.004 rows=0 loops=1)
+         Index Cond: (id = 424242)
+         Filter: (status = 'ACTIVE'::text)
+         Buffers: shared hit=2
+   ->  Index Scan using products_13_pkey on products_13 products_14 (actual time=0.010..0.010 rows=0 loops=1)
+         Index Cond: (id = 424242)
+         Filter: (status = 'ACTIVE'::text)
+         Buffers: shared hit=3
+   ->  Index Scan using products_14_pkey on products_14 products_15 (actual time=0.004..0.004 rows=0 loops=1)
+         Index Cond: (id = 424242)
+         Filter: (status = 'ACTIVE'::text)
+         Buffers: shared hit=2
+   ->  Index Scan using products_15_pkey on products_15 products_16 (actual time=0.007..0.007 rows=0 loops=1)
+         Index Cond: (id = 424242)
+         Filter: (status = 'ACTIVE'::text)
+         Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=2820
+ Planning Time: 3.930 ms
+ Execution Time: 0.234 ms
+(70 строк)
+
+##### Q2 list category, sort new, first page (category 3)
+                                                                          QUERY PLAN                                                                           
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=0.021..0.023 rows=20 loops=1)
+   Buffers: shared hit=4
+   ->  Index Only Scan using products_9_category_id_id_title_price_amount_brand_id_main__idx on products_9 products (actual time=0.020..0.022 rows=20 loops=1)
+         Index Cond: (category_id = 3)
+         Heap Fetches: 0
+         Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=13
+ Planning Time: 0.089 ms
+ Execution Time: 0.030 ms
+(10 строк)
+
+##### Q3 list category, sort price, keyset next page
+                                                                          QUERY PLAN                                                                           
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=0.006..0.009 rows=20 loops=1)
+   Buffers: shared hit=4
+   ->  Index Only Scan using products_9_category_id_price_amount_id_title_brand_id_main__idx on products_9 products (actual time=0.006..0.008 rows=20 loops=1)
+         Index Cond: ((category_id = 3) AND (ROW(price_amount, id) > ROW(30000, 500000)))
+         Heap Fetches: 0
+         Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=5
+ Planning Time: 0.068 ms
+ Execution Time: 0.015 ms
+(10 строк)
+
+##### Q4 filter brand + price range, keyset next page
+                                                                             QUERY PLAN                                                                              
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=0.009..0.012 rows=17 loops=1)
+   Buffers: shared hit=4
+   ->  Index Only Scan using products_9_category_id_brand_id_price_amount_id_title_main__idx on products_9 products (actual time=0.009..0.010 rows=17 loops=1)
+         Index Cond: ((category_id = 3) AND (brand_id = 20) AND (price_amount >= 1000) AND (price_amount <= 80000) AND (ROW(price_amount, id) > ROW(20000, 500000)))
+         Heap Fetches: 0
+         Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=26
+ Planning Time: 0.101 ms
+ Execution Time: 0.018 ms
+(10 строк)
+
+##### Q5 deep page with OFFSET 400 (what cursor replaces)
+                                                                           QUERY PLAN                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=0.064..0.070 rows=20 loops=1)
+   Buffers: shared hit=12
+   ->  Index Only Scan using products_9_category_id_price_amount_id_title_brand_id_main__idx on products_9 products (actual time=0.009..0.061 rows=420 loops=1)
+         Index Cond: (category_id = 3)
+         Heap Fetches: 0
+         Buffers: shared hit=12
+ Planning Time: 0.049 ms
+ Execution Time: 0.074 ms
+(8 строк)
+

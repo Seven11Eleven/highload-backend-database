@@ -1,0 +1,17 @@
+### after VACUUM (visibility map clean)
+  Buffers: shared hit=20
+  ->  Index Only Scan using idx_cat_price on products (actual time=0.051..0.066 rows=20 loops=1)
+        Heap Fetches: 0
+        Buffers: shared hit=20
+  Buffers: shared hit=225
+Execution Time: 0.114 ms
+
+### after ~40k updates, before VACUUM
+  ->  Index Only Scan using idx_cat_price on products (actual time=0.036..4.400 rows=2000 loops=1)
+        Heap Fetches: 596
+Execution Time: 4.698 ms
+
+### after VACUUM
+  ->  Index Only Scan using idx_cat_price on products (actual time=0.046..0.743 rows=2000 loops=1)
+        Heap Fetches: 0
+Execution Time: 1.028 ms

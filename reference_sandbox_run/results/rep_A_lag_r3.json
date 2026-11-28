@@ -1,0 +1,8 @@
+{
+ "samples": 96,
+ "lag_ms_p50": 0.743,
+ "lag_ms_p99": 27.304,
+ "lag_ms_max": 27.304,
+ "bytes_p50": 2656.0,
+ "bytes_max": 17872.0
+}

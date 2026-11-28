@@ -1,0 +1,4 @@
+.pg/
+results/*/lat*
+__pycache__/
+*.pyc

@@ -1,0 +1,1 @@
+table 868 MB, indexes 74 MB

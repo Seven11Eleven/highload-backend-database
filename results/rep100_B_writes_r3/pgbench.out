@@ -1,0 +1,15 @@
+pgbench (16.11)
+transaction type: /home/seveneleven/dev/highloadkbtu/sis3/sis3_dbTuning/bench/scripts/update_price.sql
+scaling factor: 1
+query mode: prepared
+number of clients: 2
+number of threads: 1
+maximum number of tries: 1
+duration: 25 s
+number of transactions actually processed: 2397
+number of failed transactions: 0 (0.000%)
+latency average = 235.749 ms
+latency stddev = 426.980 ms
+rate limit schedule lag: avg 224.998 (max 1505.240) ms
+initial connection time = 7.566 ms
+tps = 95.889236 (without initial connection time)

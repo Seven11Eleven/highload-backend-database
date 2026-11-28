@@ -1,0 +1,15 @@
+pgbench (16.15 (Ubuntu 16.15-0ubuntu0.24.04.1))
+transaction type: /home/claude/sis3/bench/scripts/update_price.sql
+scaling factor: 1
+query mode: prepared
+number of clients: 2
+number of threads: 1
+maximum number of tries: 1
+duration: 25 s
+number of transactions actually processed: 15087
+number of failed transactions: 0 (0.000%)
+latency average = 11.095 ms
+latency stddev = 25.958 ms
+rate limit schedule lag: avg 9.075 (max 178.637) ms
+initial connection time = 9.877 ms
+tps = 603.654601 (without initial connection time)

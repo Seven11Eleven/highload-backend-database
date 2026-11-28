@@ -1,0 +1,117 @@
+##### Q1 card by PK
+                                      QUERY PLAN                                      
+--------------------------------------------------------------------------------------
+ Index Scan using products_pkey on products (actual time=2.010..2.011 rows=1 loops=1)
+   Index Cond: (id = 424242)
+   Filter: (status = 'ACTIVE'::text)
+   Buffers: shared hit=3 read=4
+   I/O Timings: shared read=1.988
+ Planning:
+   Buffers: shared hit=125 read=33 dirtied=7
+   I/O Timings: shared read=6.234
+ Planning Time: 9.781 ms
+ Execution Time: 2.501 ms
+(10 строк)
+
+##### Q2 list category, sort new, first page (category 3)
+                                              QUERY PLAN                                               
+-------------------------------------------------------------------------------------------------------
+ Limit (actual time=2.029..29.933 rows=20 loops=1)
+   Buffers: shared hit=31 read=141
+   I/O Timings: shared read=29.510
+   ->  Index Scan Backward using products_pkey on products (actual time=2.028..29.927 rows=20 loops=1)
+         Filter: ((status = 'ACTIVE'::text) AND (category_id = 3))
+         Rows Removed by Filter: 804
+         Buffers: shared hit=31 read=141
+         I/O Timings: shared read=29.510
+ Planning:
+   Buffers: shared hit=13
+ Planning Time: 0.053 ms
+ Execution Time: 29.946 ms
+(12 строк)
+
+##### Q3 list category, sort price, keyset next page
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=999.910..1001.849 rows=20 loops=1)
+   Buffers: shared hit=153 read=113479
+   I/O Timings: shared read=2755.653
+   ->  Gather Merge (actual time=999.909..1001.846 rows=20 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=153 read=113479
+         I/O Timings: shared read=2755.653
+         ->  Sort (actual time=996.764..996.767 rows=16 loops=3)
+               Sort Key: price_amount, id
+               Sort Method: top-N heapsort  Memory: 32kB
+               Buffers: shared hit=153 read=113479
+               I/O Timings: shared read=2755.653
+               Worker 0:  Sort Method: top-N heapsort  Memory: 34kB
+               Worker 1:  Sort Method: top-N heapsort  Memory: 32kB
+               ->  Parallel Seq Scan on products (actual time=4.405..995.453 rows=3391 loops=3)
+                     Filter: ((status = 'ACTIVE'::text) AND (category_id = 3) AND (ROW(price_amount, id) > ROW(30000, 500000)))
+                     Rows Removed by Filter: 329942
+                     Buffers: shared hit=137 read=113479
+                     I/O Timings: shared read=2755.653
+ Planning:
+   Buffers: shared hit=5
+ Planning Time: 0.071 ms
+ Execution Time: 1001.884 ms
+(24 строки)
+
+##### Q4 filter brand + price range, keyset next page
+                                                                                                QUERY PLAN                                                                                                 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=118.228..119.951 rows=17 loops=1)
+   Buffers: shared hit=249 read=113383
+   I/O Timings: shared read=150.288
+   ->  Gather Merge (actual time=118.227..119.949 rows=17 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=249 read=113383
+         I/O Timings: shared read=150.288
+         ->  Sort (actual time=116.673..116.674 rows=6 loops=3)
+               Sort Key: price_amount, id
+               Sort Method: quicksort  Memory: 27kB
+               Buffers: shared hit=249 read=113383
+               I/O Timings: shared read=150.288
+               Worker 0:  Sort Method: quicksort  Memory: 26kB
+               Worker 1:  Sort Method: quicksort  Memory: 26kB
+               ->  Parallel Seq Scan on products (actual time=20.624..116.641 rows=6 loops=3)
+                     Filter: ((price_amount >= 1000) AND (price_amount <= 80000) AND (status = 'ACTIVE'::text) AND (category_id = 3) AND (brand_id = 20) AND (ROW(price_amount, id) > ROW(20000, 500000)))
+                     Rows Removed by Filter: 333328
+                     Buffers: shared hit=233 read=113383
+                     I/O Timings: shared read=150.288
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.116 ms
+ Execution Time: 119.974 ms
+(24 строки)
+
+##### Q5 deep page with OFFSET 400 (what cursor replaces)
+                                           QUERY PLAN                                           
+------------------------------------------------------------------------------------------------
+ Limit (actual time=123.822..125.429 rows=20 loops=1)
+   Buffers: shared hit=403 read=113287
+   I/O Timings: shared read=158.054
+   ->  Gather Merge (actual time=123.769..125.418 rows=420 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=403 read=113287
+         I/O Timings: shared read=158.054
+         ->  Sort (actual time=122.202..122.212 rows=333 loops=3)
+               Sort Key: price_amount, id
+               Sort Method: top-N heapsort  Memory: 206kB
+               Buffers: shared hit=403 read=113287
+               I/O Timings: shared read=158.054
+               Worker 0:  Sort Method: top-N heapsort  Memory: 208kB
+               Worker 1:  Sort Method: top-N heapsort  Memory: 208kB
+               ->  Parallel Seq Scan on products (actual time=0.072..120.213 rows=7180 loops=3)
+                     Filter: ((status = 'ACTIVE'::text) AND (category_id = 3))
+                     Rows Removed by Filter: 326153
+                     Buffers: shared hit=329 read=113287
+                     I/O Timings: shared read=158.054
+ Planning Time: 0.078 ms
+ Execution Time: 125.456 ms
+(22 строки)
+

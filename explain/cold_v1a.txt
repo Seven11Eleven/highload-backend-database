@@ -1,0 +1,106 @@
+##### Q1 card by PK
+                                      QUERY PLAN                                      
+--------------------------------------------------------------------------------------
+ Index Scan using products_pkey on products (actual time=1.929..1.930 rows=1 loops=1)
+   Index Cond: (id = 424242)
+   Filter: (status = 'ACTIVE'::text)
+   Buffers: shared hit=3 read=4
+   I/O Timings: shared read=1.909
+ Planning:
+   Buffers: shared hit=125 read=37 dirtied=6
+   I/O Timings: shared read=7.542
+ Planning Time: 11.578 ms
+ Execution Time: 2.566 ms
+(10 строк)
+
+##### Q2 list category, sort new, first page (category 3)
+                                              QUERY PLAN                                               
+-------------------------------------------------------------------------------------------------------
+ Limit (actual time=1.795..32.410 rows=20 loops=1)
+   Buffers: shared hit=31 read=141
+   I/O Timings: shared read=31.977
+   ->  Index Scan Backward using products_pkey on products (actual time=1.794..32.403 rows=20 loops=1)
+         Filter: ((status = 'ACTIVE'::text) AND (category_id = 3))
+         Rows Removed by Filter: 804
+         Buffers: shared hit=31 read=141
+         I/O Timings: shared read=31.977
+ Planning:
+   Buffers: shared hit=13
+ Planning Time: 0.053 ms
+ Execution Time: 32.437 ms
+(12 строк)
+
+##### Q3 list category, sort price, keyset next page
+                                             QUERY PLAN                                             
+----------------------------------------------------------------------------------------------------
+ Limit (actual time=799.936..799.942 rows=20 loops=1)
+   Buffers: shared hit=26 read=20751
+   I/O Timings: shared read=91.176
+   ->  Sort (actual time=799.935..799.939 rows=20 loops=1)
+         Sort Key: price_amount, id
+         Sort Method: top-N heapsort  Memory: 33kB
+         Buffers: shared hit=26 read=20751
+         I/O Timings: shared read=91.176
+         ->  Bitmap Heap Scan on products (actual time=7.620..797.243 rows=10173 loops=1)
+               Recheck Cond: (category_id = 3)
+               Filter: ((status = 'ACTIVE'::text) AND (ROW(price_amount, id) > ROW(30000, 500000)))
+               Rows Removed by Filter: 12498
+               Heap Blocks: exact=20752
+               Buffers: shared hit=23 read=20751
+               I/O Timings: shared read=91.176
+               ->  Bitmap Index Scan on idx_naive_cat (actual time=3.495..3.495 rows=22671 loops=1)
+                     Index Cond: (category_id = 3)
+                     Buffers: shared read=22
+                     I/O Timings: shared read=0.761
+ Planning:
+   Buffers: shared hit=5
+ Planning Time: 0.087 ms
+ Execution Time: 800.084 ms
+(23 строки)
+
+##### Q4 filter brand + price range, keyset next page
+                                                                                  QUERY PLAN                                                                                   
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=20.795..20.799 rows=17 loops=1)
+   Buffers: shared hit=20774
+   ->  Sort (actual time=20.793..20.796 rows=17 loops=1)
+         Sort Key: price_amount, id
+         Sort Method: quicksort  Memory: 29kB
+         Buffers: shared hit=20774
+         ->  Bitmap Heap Scan on products (actual time=4.959..20.780 rows=17 loops=1)
+               Recheck Cond: (category_id = 3)
+               Filter: ((price_amount >= 1000) AND (price_amount <= 80000) AND (status = 'ACTIVE'::text) AND (brand_id = 20) AND (ROW(price_amount, id) > ROW(20000, 500000)))
+               Rows Removed by Filter: 22654
+               Heap Blocks: exact=20752
+               Buffers: shared hit=20774
+               ->  Bitmap Index Scan on idx_naive_cat (actual time=2.240..2.241 rows=22671 loops=1)
+                     Index Cond: (category_id = 3)
+                     Buffers: shared hit=22
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.129 ms
+ Execution Time: 20.965 ms
+(19 строк)
+
+##### Q5 deep page with OFFSET 400 (what cursor replaces)
+                                             QUERY PLAN                                             
+----------------------------------------------------------------------------------------------------
+ Limit (actual time=24.815..24.818 rows=20 loops=1)
+   Buffers: shared hit=20774
+   ->  Sort (actual time=24.796..24.807 rows=420 loops=1)
+         Sort Key: price_amount, id
+         Sort Method: top-N heapsort  Memory: 207kB
+         Buffers: shared hit=20774
+         ->  Bitmap Heap Scan on products (actual time=4.035..21.360 rows=21540 loops=1)
+               Recheck Cond: (category_id = 3)
+               Filter: (status = 'ACTIVE'::text)
+               Rows Removed by Filter: 1131
+               Heap Blocks: exact=20752
+               Buffers: shared hit=20774
+               ->  Bitmap Index Scan on idx_naive_cat (actual time=1.896..1.896 rows=22671 loops=1)
+                     Index Cond: (category_id = 3)
+                     Buffers: shared hit=22
+ Planning Time: 0.064 ms
+ Execution Time: 24.835 ms
+(17 строк)
+

@@ -1,0 +1,5 @@
+idx_cat_brand_price 136 MB
+idx_cat_new 143 MB
+idx_cat_price 143 MB
+products_pkey 21 MB
+products_sku_key 53 MB

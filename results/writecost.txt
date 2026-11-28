@@ -1,0 +1,4 @@
+3idx       update_price  updates=  4781 hot%=  0.0 WAL/update=   1667 B  p50=2.353 p99=27.432 ms
+3idx       update_desc   updates=  4694 hot%= 10.3 WAL/update=   1623 B  p50=2.281 p99=29.021 ms
+0idx       update_price  updates=  4870 hot%= 14.3 WAL/update=   1071 B  p50=2.375 p99=31.487 ms
+0idx       update_desc   updates=  4658 hot%= 18.0 WAL/update=   1122 B  p50=2.407 p99=32.507 ms

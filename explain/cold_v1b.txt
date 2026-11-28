@@ -1,0 +1,81 @@
+##### Q1 card by PK
+                                      QUERY PLAN                                      
+--------------------------------------------------------------------------------------
+ Index Scan using products_pkey on products (actual time=2.619..2.620 rows=1 loops=1)
+   Index Cond: (id = 424242)
+   Filter: (status = 'ACTIVE'::text)
+   Buffers: shared hit=3 read=4
+   I/O Timings: shared read=2.595
+ Planning:
+   Buffers: shared hit=195 read=37
+   I/O Timings: shared read=9.663
+ Planning Time: 12.413 ms
+ Execution Time: 2.975 ms
+(10 строк)
+
+##### Q2 list category, sort new, first page (category 3)
+                                           QUERY PLAN                                           
+------------------------------------------------------------------------------------------------
+ Limit (actual time=2.550..3.185 rows=20 loops=1)
+   Buffers: shared hit=1 read=7
+   I/O Timings: shared read=3.016
+   ->  Index Only Scan using idx_cat_new on products (actual time=2.549..3.183 rows=20 loops=1)
+         Index Cond: (category_id = 3)
+         Heap Fetches: 1
+         Buffers: shared hit=1 read=7
+         I/O Timings: shared read=3.016
+ Planning:
+   Buffers: shared hit=13
+ Planning Time: 0.079 ms
+ Execution Time: 3.193 ms
+(12 строк)
+
+##### Q3 list category, sort price, keyset next page
+                                            QUERY PLAN                                            
+--------------------------------------------------------------------------------------------------
+ Limit (actual time=1.473..3.259 rows=20 loops=1)
+   Buffers: shared hit=16 read=9
+   I/O Timings: shared read=3.234
+   ->  Index Only Scan using idx_cat_price on products (actual time=1.473..3.257 rows=20 loops=1)
+         Index Cond: ((category_id = 3) AND (ROW(price_amount, id) > ROW(30000, 500000)))
+         Heap Fetches: 4
+         Buffers: shared hit=16 read=9
+         I/O Timings: shared read=3.234
+ Planning:
+   Buffers: shared hit=5
+ Planning Time: 0.058 ms
+ Execution Time: 3.289 ms
+(12 строк)
+
+##### Q4 filter brand + price range, keyset next page
+                                                                             QUERY PLAN                                                                              
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=1.927..4.709 rows=17 loops=1)
+   Buffers: shared hit=11 read=10
+   I/O Timings: shared read=4.651
+   ->  Index Only Scan using idx_cat_brand_price on products (actual time=1.927..4.706 rows=17 loops=1)
+         Index Cond: ((category_id = 3) AND (brand_id = 20) AND (price_amount >= 1000) AND (price_amount <= 80000) AND (ROW(price_amount, id) > ROW(20000, 500000)))
+         Heap Fetches: 6
+         Buffers: shared hit=11 read=10
+         I/O Timings: shared read=4.651
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.070 ms
+ Execution Time: 4.722 ms
+(12 строк)
+
+##### Q5 deep page with OFFSET 400 (what cursor replaces)
+                                             QUERY PLAN                                             
+----------------------------------------------------------------------------------------------------
+ Limit (actual time=55.080..58.328 rows=20 loops=1)
+   Buffers: shared hit=43 read=136 dirtied=27
+   I/O Timings: shared read=55.951
+   ->  Index Only Scan using idx_cat_price on products (actual time=1.129..58.307 rows=420 loops=1)
+         Index Cond: (category_id = 3)
+         Heap Fetches: 126
+         Buffers: shared hit=43 read=136 dirtied=27
+         I/O Timings: shared read=55.951
+ Planning Time: 0.051 ms
+ Execution Time: 58.339 ms
+(10 строк)
+
